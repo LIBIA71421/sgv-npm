@@ -157,8 +157,8 @@
           "id": "c23",
           "type": "node",
           "parent": "1",
-          "label": "Hasta que el estado sea procesado",
-          "html": "<i>Hasta que el estado sea procesado</i>"
+          "label": "Hasta que el procesamiento termine",
+          "html": "<i>Hasta que el procesamiento termine</i>"
         },
         {
           "id": "e24",

@@ -290,6 +290,20 @@
           "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>ejecutado_en</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
         },
         {
+          "id": "analisis.id_ejecucion",
+          "type": "node",
+          "parent": "analisis",
+          "label": "id_ejecucionuuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>id_ejecucion</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "analisis.hash_cuerpo",
+          "type": "node",
+          "parent": "analisis",
+          "label": "hash_cuerpovarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>hash_cuerpo</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
           "id": "analisis.version_node",
           "type": "node",
           "parent": "analisis",

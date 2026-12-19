@@ -20,8 +20,8 @@
           "id": "c2",
           "type": "node",
           "parent": "1",
-          "label": "Aplicacion web\n(Contenedor)",
-          "html": "<b>Aplicacion web</b><br><font style=\"font-size: 14px;\">(Contenedor)</font>"
+          "label": "Aplicación web\n(Contenedor)",
+          "html": "<b>Aplicación web</b><br><font style=\"font-size: 14px;\">(Contenedor)</font>"
         },
         {
           "id": "c3",
@@ -47,8 +47,8 @@
           "id": "c6",
           "type": "node",
           "parent": "c3",
-          "label": "Autenticación y usuarios\n(Componente)\nSesiones de la plataforma web",
-          "html": "<b>Autenticación y usuarios</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Sesiones de la plataforma web</font>"
+          "label": "Autenticación y usuarios\n(Componente)\nSesiones de la aplicación web",
+          "html": "<b>Autenticación y usuarios</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Sesiones de la aplicación web</font>"
         },
         {
           "id": "c7",
