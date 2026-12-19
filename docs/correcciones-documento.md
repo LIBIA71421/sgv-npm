@@ -25,12 +25,34 @@ Las exportaciones JSON no guardan posiciones ni estilos. Por eso, cada cambio de
 **Dice:**
 > Todas las comunicaciones del sistema utilizan HTTPS. Entre la CLI, la aplicación web y el servicio central se emplea una API REST con mensajes JSON [61, 63].
 
+**Decisión:** Nginx es el único punto de entrada al servidor, tanto para el navegador como para la CLI. Nginx atiende HTTPS y reenvía las solicitudes de la API al servicio central por HTTP, por la red interna. El servicio central no se expone fuera del servidor.
+
 **Propuesta:**
-> Las comunicaciones que salen del servidor del sistema utilizan HTTPS: entre la CLI y el servicio central, entre el navegador y la aplicación web, y entre el servicio central y los servicios externos. Dentro del servidor, Nginx reenvía las solicitudes de la API al servicio central por HTTP, y el servicio central accede a la base de datos por TCP, ambos a través de la red interna de Docker Compose, que no se expone fuera del servidor. Entre la CLI, la aplicación web y el servicio central se emplea una API REST con mensajes JSON [61, 63].
+> Las comunicaciones que salen del servidor del sistema utilizan HTTPS: las de la CLI y del navegador hacia el servidor, y las del servicio central hacia los servicios externos. El contenedor de la aplicación web, con Nginx, es el único punto de entrada al servidor: atiende las conexiones HTTPS y reenvía las solicitudes de la API, tanto las de la CLI como las del navegador, al servicio central por HTTP. Esa conexión y la del servicio central con la base de datos, por TCP, pasan por la red interna de Docker Compose, que no se expone fuera del servidor. Entre la CLI, la aplicación web y el servicio central se emplea una API REST con mensajes JSON [61, 63].
 
-**Motivo:** las Figuras 2 y 6 muestran la conexión entre la aplicación web y el servicio central como «HTTP /api», por la red interna. La 4.1.4 también describe la conexión a PostgreSQL por TCP en la red interna. Así que el texto «Todas las comunicaciones… HTTPS» contradice dos conexiones del propio documento. Las figuras no cambian.
+**Motivo:** las Figuras 2 y 6 muestran la conexión entre la aplicación web y el servicio central como «HTTP /api», por la red interna. La 4.1.4 también describe la conexión a PostgreSQL por TCP en la red interna. Así que el texto «Todas las comunicaciones… HTTPS» contradice dos conexiones del propio documento. Si la CLI entra por Nginx, basta con un solo certificado TLS, el de Nginx, y el servicio central no necesita exponer ningún puerto.
 
-**Por confirmar:** en la Figura 2, la CLI se conecta con HTTPS directamente al servicio central, sin pasar por Nginx. Eso obliga a que NestJS tenga su propio certificado TLS. La otra opción es que la CLI también entre por Nginx, como el navegador; en ese caso, la flecha de la Figura 2 debería llegar al contenedor de la aplicación web. Ninguna de las dos se contradice con el texto actual, pero conviene elegir una antes de la iteración 2.
+### 2.1 Cambios relacionados con la entrada por Nginx
+
+**Figura 2 (despliegue), ya corregida en el JSON:** la flecha «HTTPS · REST/JSON, credencial del proyecto» sale de la Herramienta CLI y ahora llega al contenedor **Aplicación web (Nginx)**, no al Servicio central. La flecha «HTTP /api, red interna», de la aplicación web al servicio central, se mantiene.
+
+**Figuras 3, 6 y 7: sin cambios.** Representan la comunicación lógica: la CLI usa la API del servicio central. Nginx solo reenvía las solicitudes, y el nivel 2 de C4 no muestra los proxies inversos dentro de un contenedor.
+
+**Sección 4.1.2 (Arquitectura de despliegue), viñeta «Aplicación web»**
+
+**Dice:**
+> **Aplicación web:** un servidor Nginx entrega los archivos estáticos compilados con Vite y redirige las solicitudes de la API al servicio central. Así, el navegador accede a la aplicación y a la API desde un mismo origen [86].
+
+**Propuesta:**
+> **Aplicación web:** un servidor Nginx entrega los archivos estáticos compilados con Vite y redirige las solicitudes de la API al servicio central. Es el único contenedor accesible desde fuera del servidor: atiende las conexiones HTTPS del navegador y de la CLI. Así, el navegador accede a la aplicación y a la API desde un mismo origen [86], y el servicio central solo es accesible desde la red interna.
+
+**Sección 4.1.3 (Selección de tecnologías), párrafo «Despliegue», última oración**
+
+**Dice:**
+> El contenedor de la aplicación web utiliza Nginx para entregar los archivos estáticos y redirigir las solicitudes de la API al servicio central, de modo que el navegador accede a ambos desde un mismo origen [86].
+
+**Propuesta:**
+> El contenedor de la aplicación web utiliza Nginx para entregar los archivos estáticos y redirigir al servicio central las solicitudes de la API, tanto del navegador como de la CLI. Así, el navegador accede a ambos desde un mismo origen [86], y el servidor expone un único punto de entrada con HTTPS.
 
 ---
 
@@ -70,7 +92,7 @@ Las exportaciones JSON no guardan posiciones ni estilos. Por eso, cada cambio de
 
 **Motivo:** la Tabla 28 exige «par proyecto e identificador de ejecución único en analisis». La sección 4.2.5 (Reintentos e idempotencia) compara el resumen SHA-256 del cuerpo para responder 409, y las pruebas P2-15 y P2-16 dependen de ambos datos. La Figura 4 no tiene dónde guardarlos.
 
-**Por confirmar:** los nombres `id_ejecucion` y `hash_cuerpo` y el tipo `uuid` son una propuesta que sigue el estilo de las demás columnas, como `hash_contrasena` y `hash_credencial`. La Tabla 18 no fija el formato del identificador. Si prefiere otro, se usará el suyo en la migración 0001.
+**Decisión:** se usan `id_ejecucion` (uuid) y `hash_cuerpo` (varchar), con restricción única sobre (`proyecto_id`, `id_ejecucion`), en la migración 0001_proyectos_analisis_grafo. La Tabla 28 ya menciona el par único, así que no cambia.
 
 ---
 

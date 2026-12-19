@@ -155,7 +155,7 @@
           "type": "edge",
           "parent": "1",
           "source": "c3",
-          "target": "c7",
+          "target": "c8",
           "label": "HTTPS · REST/JSON\ncredencial del proyecto",
           "html": "HTTPS · REST/JSON<br>credencial del proyecto"
         },
