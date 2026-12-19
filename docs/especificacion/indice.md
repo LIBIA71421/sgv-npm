@@ -53,3 +53,29 @@ Fuente: `docs/fuente/corregido-avance-50.docx`, convertido con pandoc a `avance-
 | 35 | Costo de las combinaciones del ejemplo ilustrativo | [04-4-iteracion-4.md](04-4-iteracion-4.md) |
 | 36 | Comparación con criterios fijos en el ejemplo ilustrativo | [04-4-iteracion-4.md](04-4-iteracion-4.md) |
 | 37 | Casos de prueba de la iteración 4 | [04-4-iteracion-4.md](04-4-iteracion-4.md) |
+
+## Figuras
+
+Las fuentes de draw.io exportadas a JSON están en [docs/figuras/](../figuras/). "Sin imagen" indica que el documento tiene el título de la figura, pero todavía no la figura.
+
+| N.º | Título | Archivo | Fuente |
+|----:|--------|---------|--------|
+| 1 | Proceso de gestión de vulnerabilidades en dependencias npm | [01-marco-contextual.md](01-marco-contextual.md) | Solo imagen en el .docx |
+| 2 | Arquitectura de despliegue del sistema integrado | [04-1-arquitectura.md](04-1-arquitectura.md) | [Figura2_despliegue.json](../figuras/Figura2_despliegue.json) |
+| 3 | Flujo de comunicación de un análisis | [04-1-arquitectura.md](04-1-arquitectura.md) | [Figura3_flujo_comunicacion.json](../figuras/Figura3_flujo_comunicacion.json) |
+| 4 | Diagrama entidad-relación de la base de datos | [04-1-arquitectura.md](04-1-arquitectura.md) | [Figura4_entidad_relacion.json](../figuras/Figura4_entidad_relacion.json) |
+| 5 | Diagrama C4 de nivel 1 (contexto del sistema) | [04-1-arquitectura.md](04-1-arquitectura.md) | [Figura5_C4_contexto.json](../figuras/Figura5_C4_contexto.json) |
+| 6 | Diagrama C4 de nivel 2 (contenedores del sistema) | [04-1-arquitectura.md](04-1-arquitectura.md) | [Figura6_C4_contenedores.json](../figuras/Figura6_C4_contenedores.json) |
+| 7 | Diagrama C4 de nivel 3 (componentes del servicio central) | [04-1-arquitectura.md](04-1-arquitectura.md) | [Figura7_C4_componentes.json](../figuras/Figura7_C4_componentes.json) |
+| 8 | Diagrama de casos de uso de la herramienta CLI | [04-2-iteracion-2.md](04-2-iteracion-2.md) | Sin imagen |
+| 9 | Diagrama C4 de nivel 3 (componentes de la herramienta CLI) | [04-2-iteracion-2.md](04-2-iteracion-2.md) | Sin imagen |
+| 10 | Diagrama de secuencia del envío de un análisis con reintento | [04-2-iteracion-2.md](04-2-iteracion-2.md) | Sin imagen |
+| 11 | Resumen de un análisis en la terminal | [04-2-iteracion-2.md](04-2-iteracion-2.md) | Sin imagen |
+| 12 | Diagrama de casos de uso de la priorización contextual | [04-3-iteracion-3.md](04-3-iteracion-3.md) | Sin imagen |
+| 13 | Diagrama C4 de nivel 3 (componentes de avisos, indicadores, correlación y priorización) | [04-3-iteracion-3.md](04-3-iteracion-3.md) | Sin imagen |
+| 14 | Diagrama de actividades del procesamiento de un análisis | [04-3-iteracion-3.md](04-3-iteracion-3.md) | Sin imagen |
+| 15 | Hallazgos priorizados de un análisis en la terminal | [04-3-iteracion-3.md](04-3-iteracion-3.md) | Sin imagen |
+| 16 | Diagrama entidad-relación de las tablas de las iteraciones 2 y 3 | [04-3-iteracion-3.md](04-3-iteracion-3.md) | Sin imagen |
+| 17 | Diagrama de casos de uso del modelo de optimización | [04-4-iteracion-4.md](04-4-iteracion-4.md) | Sin imagen |
+| 18 | Diagrama de actividades de la construcción y resolución del modelo | [04-4-iteracion-4.md](04-4-iteracion-4.md) | Sin imagen |
+| 19 | Diagrama entidad-relación de las tablas de la iteración 4 | [04-4-iteracion-4.md](04-4-iteracion-4.md) | Sin imagen |

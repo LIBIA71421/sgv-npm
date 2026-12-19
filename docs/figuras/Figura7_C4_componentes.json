@@ -1,0 +1,262 @@
+{
+  "version": "33.0.3",
+  "pages": [
+    {
+      "id": "Figura7_C4_componentes",
+      "name": "Figura 7 - C4 componentes",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "c1",
+          "type": "node",
+          "parent": "1",
+          "label": "Herramienta CLI\n(Contenedor)",
+          "html": "<b>Herramienta CLI</b><br><font style=\"font-size: 14px;\">(Contenedor)</font>"
+        },
+        {
+          "id": "c2",
+          "type": "node",
+          "parent": "1",
+          "label": "Aplicacion web\n(Contenedor)",
+          "html": "<b>Aplicacion web</b><br><font style=\"font-size: 14px;\">(Contenedor)</font>"
+        },
+        {
+          "id": "c3",
+          "type": "node",
+          "parent": "1",
+          "label": "Servicio central (NestJS 12)"
+        },
+        {
+          "id": "c4",
+          "type": "node",
+          "parent": "c3",
+          "label": "Recepción de análisis\n(Componente)\nValida y registra el grafo; coordina el procesamiento",
+          "html": "<b>Recepción de análisis</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Valida y registra el grafo; coordina el procesamiento</font>"
+        },
+        {
+          "id": "c5",
+          "type": "node",
+          "parent": "c3",
+          "label": "Proyectos y credenciales\n(Componente)\nProyectos y credenciales de la CLI",
+          "html": "<b>Proyectos y credenciales</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Proyectos y credenciales de la CLI</font>"
+        },
+        {
+          "id": "c6",
+          "type": "node",
+          "parent": "c3",
+          "label": "Autenticación y usuarios\n(Componente)\nSesiones de la plataforma web",
+          "html": "<b>Autenticación y usuarios</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Sesiones de la plataforma web</font>"
+        },
+        {
+          "id": "c7",
+          "type": "node",
+          "parent": "c3",
+          "label": "Remediación\n(Componente)\nEstados, comparación entre análisis, plazos y reportes",
+          "html": "<b>Remediación</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Estados, comparación entre análisis, plazos y reportes</font>"
+        },
+        {
+          "id": "c8",
+          "type": "node",
+          "parent": "c3",
+          "label": "Correlación\n(Componente)\nAlias y rangos afectados (semver)",
+          "html": "<b>Correlación</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Alias y rangos afectados (semver)</font>"
+        },
+        {
+          "id": "c9",
+          "type": "node",
+          "parent": "c3",
+          "label": "Priorización\n(Componente)\nCálculo de la prioridad P(h)",
+          "html": "<b>Priorización</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Cálculo de la prioridad P(h)</font>"
+        },
+        {
+          "id": "c10",
+          "type": "node",
+          "parent": "c3",
+          "label": "Optimización\n(Componente)\nVersiones candidatas, modelo de PLE y resolución (highs-js)",
+          "html": "<b>Optimización</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Versiones candidatas, modelo de PLE y resolución (highs-js)</font>"
+        },
+        {
+          "id": "c11",
+          "type": "node",
+          "parent": "c3",
+          "label": "Repositorios de datos\n(Componente: Prisma 7)\nAcceso a datos de todos los componentes",
+          "html": "<b>Repositorios de datos</b><br><font style=\"font-size: 15px;\">(Componente: Prisma 7)</font><br><font style=\"font-size: 15px;\">Acceso a datos de todos los componentes</font>"
+        },
+        {
+          "id": "c12",
+          "type": "node",
+          "parent": "c3",
+          "label": "Avisos\n(Componente)\nAdaptadores GHSA, OSV y NVD; caché por fecha de consulta",
+          "html": "<b>Avisos</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Adaptadores GHSA, OSV y NVD; caché por fecha de consulta</font>"
+        },
+        {
+          "id": "c13",
+          "type": "node",
+          "parent": "c3",
+          "label": "Indicadores\n(Componente)\nAdaptadores EPSS y KEV",
+          "html": "<b>Indicadores</b><br><font style=\"font-size: 15px;\">(Componente)</font><br><font style=\"font-size: 15px;\">Adaptadores EPSS y KEV</font>"
+        },
+        {
+          "id": "e23",
+          "type": "edge",
+          "parent": "c3",
+          "source": "c4",
+          "target": "c8",
+          "label": "Inventario"
+        },
+        {
+          "id": "e24",
+          "type": "edge",
+          "parent": "c3",
+          "source": "c8",
+          "target": "c9"
+        },
+        {
+          "id": "e25",
+          "type": "edge",
+          "parent": "c3",
+          "source": "c9",
+          "target": "c10"
+        },
+        {
+          "id": "e26",
+          "type": "edge",
+          "parent": "c3",
+          "source": "c10",
+          "target": "c7",
+          "label": "Propuesta"
+        },
+        {
+          "id": "e27",
+          "type": "edge",
+          "parent": "c3",
+          "source": "c8",
+          "target": "c12",
+          "label": "Solicita\navisos",
+          "html": "Solicita<br>avisos"
+        },
+        {
+          "id": "e28",
+          "type": "edge",
+          "parent": "c3",
+          "source": "c9",
+          "target": "c13",
+          "label": "Solicita CVSS,\nEPSS y KEV",
+          "html": "Solicita CVSS,<br>EPSS y KEV"
+        },
+        {
+          "id": "e29",
+          "type": "edge",
+          "parent": "c3",
+          "source": "c7",
+          "target": "c11",
+          "label": "Lee y\nescribe",
+          "html": "Lee y<br>escribe"
+        },
+        {
+          "id": "c14",
+          "type": "node",
+          "parent": "1",
+          "label": "GitHub Advisory Database, OSV y NVD\n(Sistemas externos)",
+          "html": "<b>GitHub Advisory Database, OSV y NVD</b><br><font style=\"font-size: 14px;\">(Sistemas externos)</font>"
+        },
+        {
+          "id": "c15",
+          "type": "node",
+          "parent": "1",
+          "label": "API de EPSS y catálogo KEV\n(Sistemas externos)",
+          "html": "<b>API de EPSS y catálogo KEV</b><br><font style=\"font-size: 14px;\">(Sistemas externos)</font>"
+        },
+        {
+          "id": "c16",
+          "type": "node",
+          "parent": "1",
+          "label": "Registro público de npm\n(Sistema externo)",
+          "html": "<b>Registro público de npm</b><br><font style=\"font-size: 14px;\">(Sistema externo)</font>"
+        },
+        {
+          "id": "c17",
+          "type": "node",
+          "parent": "1",
+          "label": "Base de datos\n(Contenedor: PostgreSQL 18)",
+          "html": "<b>Base de datos</b><br><font style=\"font-size: 14px;\">(Contenedor: PostgreSQL 18)</font>"
+        },
+        {
+          "id": "e18",
+          "type": "edge",
+          "parent": "1",
+          "source": "c1",
+          "target": "c4",
+          "label": "POST / GET\n/api/v1/analisis",
+          "html": "POST / GET<br>/api/v1/analisis"
+        },
+        {
+          "id": "e19",
+          "type": "edge",
+          "parent": "1",
+          "source": "c1",
+          "target": "c5",
+          "label": "Credencial"
+        },
+        {
+          "id": "e20",
+          "type": "edge",
+          "parent": "1",
+          "source": "c2",
+          "target": "c5"
+        },
+        {
+          "id": "e21",
+          "type": "edge",
+          "parent": "1",
+          "source": "c2",
+          "target": "c6",
+          "label": "Inicio de sesión"
+        },
+        {
+          "id": "e22",
+          "type": "edge",
+          "parent": "1",
+          "source": "c2",
+          "target": "c7"
+        },
+        {
+          "id": "e30",
+          "type": "edge",
+          "parent": "1",
+          "source": "c12",
+          "target": "c14",
+          "label": "HTTPS"
+        },
+        {
+          "id": "e31",
+          "type": "edge",
+          "parent": "1",
+          "source": "c13",
+          "target": "c15",
+          "label": "HTTPS"
+        },
+        {
+          "id": "e32",
+          "type": "edge",
+          "parent": "1",
+          "source": "c10",
+          "target": "c16",
+          "label": "HTTPS"
+        },
+        {
+          "id": "e33",
+          "type": "edge",
+          "parent": "1",
+          "source": "c11",
+          "target": "c17",
+          "label": "TCP\n(pg)",
+          "html": "TCP<br>(pg)"
+        }
+      ]
+    }
+  ]
+}

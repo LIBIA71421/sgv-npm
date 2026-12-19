@@ -1,0 +1,847 @@
+{
+  "version": "33.0.3",
+  "pages": [
+    {
+      "id": "Figura4_entidad_relacion",
+      "name": "Figura 4 - Entidad-relacion",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "usuarios",
+          "type": "node",
+          "parent": "1",
+          "label": "usuarios"
+        },
+        {
+          "id": "usuarios.id",
+          "type": "node",
+          "parent": "usuarios",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "usuarios.nombre",
+          "type": "node",
+          "parent": "usuarios",
+          "label": "nombrevarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>nombre</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "usuarios.(UK)",
+          "type": "node",
+          "parent": "usuarios",
+          "label": "correo (UK)varchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>correo (UK)</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "usuarios.hash_contrasena",
+          "type": "node",
+          "parent": "usuarios",
+          "label": "hash_contrasenavarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>hash_contrasena</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "usuarios.creado_en",
+          "type": "node",
+          "parent": "usuarios",
+          "label": "creado_entimestamptz",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>creado_en</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
+        },
+        {
+          "id": "estados_hallazgo",
+          "type": "node",
+          "parent": "1",
+          "label": "estados_hallazgo"
+        },
+        {
+          "id": "estados_hallazgo.id",
+          "type": "node",
+          "parent": "estados_hallazgo",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "estados_hallazgo.hallazgo_id",
+          "type": "node",
+          "parent": "estados_hallazgo",
+          "label": "FK hallazgo_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> hallazgo_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "estados_hallazgo.usuario_id",
+          "type": "node",
+          "parent": "estados_hallazgo",
+          "label": "FK usuario_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> usuario_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "estados_hallazgo.estado",
+          "type": "node",
+          "parent": "estados_hallazgo",
+          "label": "estadovarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>estado</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "estados_hallazgo.comentario",
+          "type": "node",
+          "parent": "estados_hallazgo",
+          "label": "comentariotext",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>comentario</td><td style=\"text-align:right;color:#555555\">text</td></tr></tbody></table>"
+        },
+        {
+          "id": "estados_hallazgo.registrado_en",
+          "type": "node",
+          "parent": "estados_hallazgo",
+          "label": "registrado_entimestamptz",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>registrado_en</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
+        },
+        {
+          "id": "hallazgos_proyecto",
+          "type": "node",
+          "parent": "1",
+          "label": "hallazgos_proyecto"
+        },
+        {
+          "id": "hallazgos_proyecto.id",
+          "type": "node",
+          "parent": "hallazgos_proyecto",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "hallazgos_proyecto.proyecto_id",
+          "type": "node",
+          "parent": "hallazgos_proyecto",
+          "label": "FK proyecto_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> proyecto_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "hallazgos_proyecto.paquete_nombre",
+          "type": "node",
+          "parent": "hallazgos_proyecto",
+          "label": "paquete_nombrevarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>paquete_nombre</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "hallazgos_proyecto.vulnerabilidad_id",
+          "type": "node",
+          "parent": "hallazgos_proyecto",
+          "label": "vulnerabilidad_idvarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>vulnerabilidad_id</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "hallazgos_proyecto.primera_deteccion",
+          "type": "node",
+          "parent": "hallazgos_proyecto",
+          "label": "primera_detecciontimestamptz",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>primera_deteccion</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
+        },
+        {
+          "id": "hallazgos_proyecto.ultima_deteccion",
+          "type": "node",
+          "parent": "hallazgos_proyecto",
+          "label": "ultima_detecciontimestamptz",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>ultima_deteccion</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
+        },
+        {
+          "id": "aliases",
+          "type": "node",
+          "parent": "1",
+          "label": "aliases"
+        },
+        {
+          "id": "aliases.id",
+          "type": "node",
+          "parent": "aliases",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "aliases.aviso_id",
+          "type": "node",
+          "parent": "aliases",
+          "label": "FK aviso_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> aviso_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "aliases.identificador",
+          "type": "node",
+          "parent": "aliases",
+          "label": "identificadorvarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>identificador</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "avisos",
+          "type": "node",
+          "parent": "1",
+          "label": "avisos"
+        },
+        {
+          "id": "avisos.id",
+          "type": "node",
+          "parent": "avisos",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "avisos.fuente",
+          "type": "node",
+          "parent": "avisos",
+          "label": "fuentevarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>fuente</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "avisos.id_fuente",
+          "type": "node",
+          "parent": "avisos",
+          "label": "id_fuentevarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>id_fuente</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "avisos.revisado",
+          "type": "node",
+          "parent": "avisos",
+          "label": "revisadoboolean",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>revisado</td><td style=\"text-align:right;color:#555555\">boolean</td></tr></tbody></table>"
+        },
+        {
+          "id": "avisos.consultado_en",
+          "type": "node",
+          "parent": "avisos",
+          "label": "consultado_entimestamptz",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>consultado_en</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
+        },
+        {
+          "id": "avisos.registro_original",
+          "type": "node",
+          "parent": "avisos",
+          "label": "registro_originaljsonb",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>registro_original</td><td style=\"text-align:right;color:#555555\">jsonb</td></tr></tbody></table>"
+        },
+        {
+          "id": "proyectos",
+          "type": "node",
+          "parent": "1",
+          "label": "proyectos"
+        },
+        {
+          "id": "proyectos.id",
+          "type": "node",
+          "parent": "proyectos",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "proyectos.usuario_id",
+          "type": "node",
+          "parent": "proyectos",
+          "label": "FK usuario_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> usuario_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "proyectos.nombre",
+          "type": "node",
+          "parent": "proyectos",
+          "label": "nombrevarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>nombre</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "proyectos.descripcion",
+          "type": "node",
+          "parent": "proyectos",
+          "label": "descripciontext",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>descripcion</td><td style=\"text-align:right;color:#555555\">text</td></tr></tbody></table>"
+        },
+        {
+          "id": "proyectos.creado_en",
+          "type": "node",
+          "parent": "proyectos",
+          "label": "creado_entimestamptz",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>creado_en</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
+        },
+        {
+          "id": "analisis",
+          "type": "node",
+          "parent": "1",
+          "label": "analisis"
+        },
+        {
+          "id": "analisis.id",
+          "type": "node",
+          "parent": "analisis",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "analisis.proyecto_id",
+          "type": "node",
+          "parent": "analisis",
+          "label": "FK proyecto_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> proyecto_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "analisis.ejecutado_en",
+          "type": "node",
+          "parent": "analisis",
+          "label": "ejecutado_entimestamptz",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>ejecutado_en</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
+        },
+        {
+          "id": "analisis.version_node",
+          "type": "node",
+          "parent": "analisis",
+          "label": "version_nodevarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>version_node</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "analisis.version_npm",
+          "type": "node",
+          "parent": "analisis",
+          "label": "version_npmvarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>version_npm</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "analisis.version_lockfile",
+          "type": "node",
+          "parent": "analisis",
+          "label": "version_lockfileinteger",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>version_lockfile</td><td style=\"text-align:right;color:#555555\">integer</td></tr></tbody></table>"
+        },
+        {
+          "id": "analisis.estado",
+          "type": "node",
+          "parent": "analisis",
+          "label": "estadovarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>estado</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "analisis.advertencias",
+          "type": "node",
+          "parent": "analisis",
+          "label": "advertenciasjsonb",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>advertencias</td><td style=\"text-align:right;color:#555555\">jsonb</td></tr></tbody></table>"
+        },
+        {
+          "id": "paquetes",
+          "type": "node",
+          "parent": "1",
+          "label": "paquetes"
+        },
+        {
+          "id": "paquetes.id",
+          "type": "node",
+          "parent": "paquetes",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "paquetes.analisis_id",
+          "type": "node",
+          "parent": "paquetes",
+          "label": "FK analisis_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> analisis_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "paquetes.nombre",
+          "type": "node",
+          "parent": "paquetes",
+          "label": "nombrevarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>nombre</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "paquetes.version",
+          "type": "node",
+          "parent": "paquetes",
+          "label": "versionvarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>version</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "paquetes.tipo_dependencia",
+          "type": "node",
+          "parent": "paquetes",
+          "label": "tipo_dependenciavarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>tipo_dependencia</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "paquetes.es_directa",
+          "type": "node",
+          "parent": "paquetes",
+          "label": "es_directaboolean",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>es_directa</td><td style=\"text-align:right;color:#555555\">boolean</td></tr></tbody></table>"
+        },
+        {
+          "id": "paquetes.profundidad",
+          "type": "node",
+          "parent": "paquetes",
+          "label": "profundidadinteger",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>profundidad</td><td style=\"text-align:right;color:#555555\">integer</td></tr></tbody></table>"
+        },
+        {
+          "id": "detecciones",
+          "type": "node",
+          "parent": "1",
+          "label": "detecciones"
+        },
+        {
+          "id": "detecciones.id",
+          "type": "node",
+          "parent": "detecciones",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "detecciones.hallazgo_id",
+          "type": "node",
+          "parent": "detecciones",
+          "label": "FK hallazgo_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> hallazgo_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "detecciones.analisis_id",
+          "type": "node",
+          "parent": "detecciones",
+          "label": "FK analisis_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> analisis_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "detecciones.paquete_id",
+          "type": "node",
+          "parent": "detecciones",
+          "label": "FK paquete_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> paquete_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "detecciones.prioridad",
+          "type": "node",
+          "parent": "detecciones",
+          "label": "prioridadnumeric",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>prioridad</td><td style=\"text-align:right;color:#555555\">numeric</td></tr></tbody></table>"
+        },
+        {
+          "id": "detecciones.factores",
+          "type": "node",
+          "parent": "detecciones",
+          "label": "factoresjsonb",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>factores</td><td style=\"text-align:right;color:#555555\">jsonb</td></tr></tbody></table>"
+        },
+        {
+          "id": "detecciones.correlacion",
+          "type": "node",
+          "parent": "detecciones",
+          "label": "correlacionvarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>correlacion</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "indicadores_cve",
+          "type": "node",
+          "parent": "1",
+          "label": "indicadores_cve"
+        },
+        {
+          "id": "indicadores_cve.cve",
+          "type": "node",
+          "parent": "indicadores_cve",
+          "label": "PK cvevarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> cve</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "indicadores_cve.cvss",
+          "type": "node",
+          "parent": "indicadores_cve",
+          "label": "cvssnumeric",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>cvss</td><td style=\"text-align:right;color:#555555\">numeric</td></tr></tbody></table>"
+        },
+        {
+          "id": "indicadores_cve.version_cvss",
+          "type": "node",
+          "parent": "indicadores_cve",
+          "label": "version_cvssvarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>version_cvss</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "indicadores_cve.epss",
+          "type": "node",
+          "parent": "indicadores_cve",
+          "label": "epssnumeric",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>epss</td><td style=\"text-align:right;color:#555555\">numeric</td></tr></tbody></table>"
+        },
+        {
+          "id": "indicadores_cve.fecha_epss",
+          "type": "node",
+          "parent": "indicadores_cve",
+          "label": "fecha_epssdate",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>fecha_epss</td><td style=\"text-align:right;color:#555555\">date</td></tr></tbody></table>"
+        },
+        {
+          "id": "indicadores_cve.en_kev",
+          "type": "node",
+          "parent": "indicadores_cve",
+          "label": "en_kevboolean",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>en_kev</td><td style=\"text-align:right;color:#555555\">boolean</td></tr></tbody></table>"
+        },
+        {
+          "id": "indicadores_cve.fecha_kev",
+          "type": "node",
+          "parent": "indicadores_cve",
+          "label": "fecha_kevdate",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>fecha_kev</td><td style=\"text-align:right;color:#555555\">date</td></tr></tbody></table>"
+        },
+        {
+          "id": "credenciales_cli",
+          "type": "node",
+          "parent": "1",
+          "label": "credenciales_cli"
+        },
+        {
+          "id": "credenciales_cli.id",
+          "type": "node",
+          "parent": "credenciales_cli",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "credenciales_cli.proyecto_id",
+          "type": "node",
+          "parent": "credenciales_cli",
+          "label": "FK proyecto_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> proyecto_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "credenciales_cli.hash_credencial",
+          "type": "node",
+          "parent": "credenciales_cli",
+          "label": "hash_credencialvarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>hash_credencial</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "credenciales_cli.creada_en",
+          "type": "node",
+          "parent": "credenciales_cli",
+          "label": "creada_entimestamptz",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>creada_en</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
+        },
+        {
+          "id": "credenciales_cli.revocada_en",
+          "type": "node",
+          "parent": "credenciales_cli",
+          "label": "revocada_entimestamptz",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>revocada_en</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
+        },
+        {
+          "id": "plazos_objetivo",
+          "type": "node",
+          "parent": "1",
+          "label": "plazos_objetivo"
+        },
+        {
+          "id": "plazos_objetivo.id",
+          "type": "node",
+          "parent": "plazos_objetivo",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "plazos_objetivo.proyecto_id",
+          "type": "node",
+          "parent": "plazos_objetivo",
+          "label": "FK proyecto_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> proyecto_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "plazos_objetivo.nivel_prioridad",
+          "type": "node",
+          "parent": "plazos_objetivo",
+          "label": "nivel_prioridadvarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>nivel_prioridad</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "plazos_objetivo.dias",
+          "type": "node",
+          "parent": "plazos_objetivo",
+          "label": "diasinteger",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>dias</td><td style=\"text-align:right;color:#555555\">integer</td></tr></tbody></table>"
+        },
+        {
+          "id": "propuestas_actualizacion",
+          "type": "node",
+          "parent": "1",
+          "label": "propuestas_actualizacion"
+        },
+        {
+          "id": "propuestas_actualizacion.id",
+          "type": "node",
+          "parent": "propuestas_actualizacion",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "propuestas_actualizacion.analisis_id",
+          "type": "node",
+          "parent": "propuestas_actualizacion",
+          "label": "FK analisis_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> analisis_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "propuestas_actualizacion.pesos",
+          "type": "node",
+          "parent": "propuestas_actualizacion",
+          "label": "pesosjsonb",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>pesos</td><td style=\"text-align:right;color:#555555\">jsonb</td></tr></tbody></table>"
+        },
+        {
+          "id": "propuestas_actualizacion.costo_total",
+          "type": "node",
+          "parent": "propuestas_actualizacion",
+          "label": "costo_totalnumeric",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>costo_total</td><td style=\"text-align:right;color:#555555\">numeric</td></tr></tbody></table>"
+        },
+        {
+          "id": "propuestas_actualizacion.creada_en",
+          "type": "node",
+          "parent": "propuestas_actualizacion",
+          "label": "creada_entimestamptz",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>creada_en</td><td style=\"text-align:right;color:#555555\">timestamptz</td></tr></tbody></table>"
+        },
+        {
+          "id": "detalle_propuesta",
+          "type": "node",
+          "parent": "1",
+          "label": "detalle_propuesta"
+        },
+        {
+          "id": "detalle_propuesta.id",
+          "type": "node",
+          "parent": "detalle_propuesta",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "detalle_propuesta.propuesta_id",
+          "type": "node",
+          "parent": "detalle_propuesta",
+          "label": "FK propuesta_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> propuesta_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "detalle_propuesta.paquete_nombre",
+          "type": "node",
+          "parent": "detalle_propuesta",
+          "label": "paquete_nombrevarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>paquete_nombre</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "detalle_propuesta.version_actual",
+          "type": "node",
+          "parent": "detalle_propuesta",
+          "label": "version_actualvarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>version_actual</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "detalle_propuesta.version_seleccionada",
+          "type": "node",
+          "parent": "detalle_propuesta",
+          "label": "version_seleccionadavarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>version_seleccionada</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "detalle_propuesta.cambio_mayor",
+          "type": "node",
+          "parent": "detalle_propuesta",
+          "label": "cambio_mayorboolean",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>cambio_mayor</td><td style=\"text-align:right;color:#555555\">boolean</td></tr></tbody></table>"
+        },
+        {
+          "id": "aristas",
+          "type": "node",
+          "parent": "1",
+          "label": "aristas"
+        },
+        {
+          "id": "aristas.id",
+          "type": "node",
+          "parent": "aristas",
+          "label": "PK iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>PK</b> id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "aristas.analisis_id",
+          "type": "node",
+          "parent": "aristas",
+          "label": "FK analisis_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> analisis_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "aristas.origen_id",
+          "type": "node",
+          "parent": "aristas",
+          "label": "FK origen_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> origen_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "aristas.destino_id",
+          "type": "node",
+          "parent": "aristas",
+          "label": "FK destino_iduuid",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td><b>FK</b> destino_id</td><td style=\"text-align:right;color:#555555\">uuid</td></tr></tbody></table>"
+        },
+        {
+          "id": "aristas.rango_declarado",
+          "type": "node",
+          "parent": "aristas",
+          "label": "rango_declaradovarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>rango_declarado</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "aristas.tipo",
+          "type": "node",
+          "parent": "aristas",
+          "label": "tipovarchar",
+          "html": "<table style=\"width:100%;border:none\"><tbody><tr><td>tipo</td><td style=\"text-align:right;color:#555555\">varchar</td></tr></tbody></table>"
+        },
+        {
+          "id": "e1",
+          "type": "edge",
+          "parent": "1",
+          "source": "proyectos.usuario_id",
+          "target": "usuarios.id"
+        },
+        {
+          "id": "e2",
+          "type": "edge",
+          "parent": "1",
+          "source": "estados_hallazgo.usuario_id",
+          "target": "usuarios.id"
+        },
+        {
+          "id": "e3",
+          "type": "edge",
+          "parent": "1",
+          "source": "estados_hallazgo.hallazgo_id",
+          "target": "hallazgos_proyecto.id"
+        },
+        {
+          "id": "e4",
+          "type": "edge",
+          "parent": "1",
+          "source": "credenciales_cli.proyecto_id",
+          "target": "proyectos.id"
+        },
+        {
+          "id": "e5",
+          "type": "edge",
+          "parent": "1",
+          "source": "plazos_objetivo.proyecto_id",
+          "target": "proyectos.id"
+        },
+        {
+          "id": "e6",
+          "type": "edge",
+          "parent": "1",
+          "source": "analisis.proyecto_id",
+          "target": "proyectos.id"
+        },
+        {
+          "id": "e7",
+          "type": "edge",
+          "parent": "1",
+          "source": "hallazgos_proyecto.proyecto_id",
+          "target": "proyectos.id"
+        },
+        {
+          "id": "e8",
+          "type": "edge",
+          "parent": "1",
+          "source": "paquetes.analisis_id",
+          "target": "analisis.id"
+        },
+        {
+          "id": "e9",
+          "type": "edge",
+          "parent": "1",
+          "source": "aristas.analisis_id",
+          "target": "analisis.id"
+        },
+        {
+          "id": "e10",
+          "type": "edge",
+          "parent": "1",
+          "source": "aristas.origen_id",
+          "target": "paquetes.id"
+        },
+        {
+          "id": "e11",
+          "type": "edge",
+          "parent": "1",
+          "source": "aristas.destino_id",
+          "target": "paquetes.id"
+        },
+        {
+          "id": "e12",
+          "type": "edge",
+          "parent": "1",
+          "source": "detecciones.analisis_id",
+          "target": "analisis.id"
+        },
+        {
+          "id": "e13",
+          "type": "edge",
+          "parent": "1",
+          "source": "detecciones.paquete_id",
+          "target": "paquetes.id"
+        },
+        {
+          "id": "e14",
+          "type": "edge",
+          "parent": "1",
+          "source": "detecciones.hallazgo_id",
+          "target": "hallazgos_proyecto.id"
+        },
+        {
+          "id": "e15",
+          "type": "edge",
+          "parent": "1",
+          "source": "propuestas_actualizacion.analisis_id",
+          "target": "analisis.id"
+        },
+        {
+          "id": "e16",
+          "type": "edge",
+          "parent": "1",
+          "source": "detalle_propuesta.propuesta_id",
+          "target": "propuestas_actualizacion.id"
+        },
+        {
+          "id": "e17",
+          "type": "edge",
+          "parent": "1",
+          "source": "aliases.aviso_id",
+          "target": "avisos.id"
+        },
+        {
+          "id": "e18",
+          "type": "edge",
+          "parent": "1",
+          "source": "hallazgos_proyecto.vulnerabilidad_id",
+          "target": "aliases.identificador"
+        },
+        {
+          "id": "e19",
+          "type": "edge",
+          "parent": "1",
+          "source": "aliases.identificador",
+          "target": "indicadores_cve.cve"
+        },
+        {
+          "id": "c20",
+          "type": "node",
+          "parent": "1",
+          "label": "Línea continua: llave foránea (uno a muchos)\nLínea punteada: relación por identificador, sin llave foránea",
+          "html": "Línea continua: llave foránea (uno a muchos)<br>Línea punteada: relación por identificador, sin llave foránea"
+        }
+      ]
+    }
+  ]
+}

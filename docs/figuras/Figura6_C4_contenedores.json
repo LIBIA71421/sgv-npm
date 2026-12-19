@@ -1,0 +1,122 @@
+{
+  "version": "33.0.3",
+  "pages": [
+    {
+      "id": "Figura6_C4_contenedores",
+      "name": "Figura 6 - C4 contenedores",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "c1",
+          "type": "node",
+          "parent": "1",
+          "label": "Desarrollador\n(Persona)",
+          "html": "<b>Desarrollador</b><br><font style=\"font-size: 13px;\">(Persona)</font>"
+        },
+        {
+          "id": "c2",
+          "type": "node",
+          "parent": "1",
+          "label": "Responsable del proyecto\n(Persona)",
+          "html": "<b>Responsable del proyecto</b><br><font style=\"font-size: 13px;\">(Persona)</font>"
+        },
+        {
+          "id": "c3",
+          "type": "node",
+          "parent": "1",
+          "label": "Sistema integrado de gestión de vulnerabilidades npm"
+        },
+        {
+          "id": "c4",
+          "type": "node",
+          "parent": "c3",
+          "label": "Herramienta CLI\n(Contenedor: Node.js 26, Commander.js, Arborist, semver)\nLee el lockfile, construye el grafo\ny presenta el resumen en la terminal",
+          "html": "<b>Herramienta CLI</b><br><font style=\"font-size: 13px;\">(Contenedor: Node.js 26, Commander.js, Arborist, semver)</font><br><font style=\"font-size: 13px;\">Lee el lockfile, construye el grafo<br>y presenta el resumen en la terminal</font>"
+        },
+        {
+          "id": "c5",
+          "type": "node",
+          "parent": "c3",
+          "label": "Plataforma web\n(Contenedor: React 19.3, Vite 8, Cytoscape.js, Nginx)\nProyectos, hallazgos, grafo,\nestados de remediación y reportes",
+          "html": "<b>Plataforma web</b><br><font style=\"font-size: 13px;\">(Contenedor: React 19.3, Vite 8, Cytoscape.js, Nginx)</font><br><font style=\"font-size: 13px;\">Proyectos, hallazgos, grafo,<br>estados de remediación y reportes</font>"
+        },
+        {
+          "id": "c6",
+          "type": "node",
+          "parent": "c3",
+          "label": "Servicio central\n(Contenedor: NestJS 12, Prisma 7, highs-js)\nAPI REST; correlación, priorización,\noptimización e historial",
+          "html": "<b>Servicio central</b><br><font style=\"font-size: 13px;\">(Contenedor: NestJS 12, Prisma 7, highs-js)</font><br><font style=\"font-size: 13px;\">API REST; correlación, priorización,<br>optimización e historial</font>"
+        },
+        {
+          "id": "c7",
+          "type": "node",
+          "parent": "c3",
+          "label": "Base de datos\n(Contenedor: PostgreSQL 18)\nProyectos, análisis, grafo, avisos,\nhallazgos y propuestas",
+          "html": "<b>Base de datos</b><br><font style=\"font-size: 13px;\">(Contenedor: PostgreSQL 18)</font><br><font style=\"font-size: 13px;\">Proyectos, análisis, grafo, avisos,<br>hallazgos y propuestas</font>"
+        },
+        {
+          "id": "e11",
+          "type": "edge",
+          "parent": "c3",
+          "source": "c4",
+          "target": "c6",
+          "label": "Envía el análisis y\nconsulta el resultado\nHTTPS, REST/JSON",
+          "html": "Envía el análisis y<br>consulta el resultado<br>HTTPS, REST/JSON"
+        },
+        {
+          "id": "e12",
+          "type": "edge",
+          "parent": "c3",
+          "source": "c5",
+          "target": "c6",
+          "label": "Consulta y registra\ndatos\nHTTP /api, REST/JSON",
+          "html": "Consulta y registra<br>datos<br>HTTP /api, REST/JSON"
+        },
+        {
+          "id": "e13",
+          "type": "edge",
+          "parent": "c3",
+          "source": "c6",
+          "target": "c7",
+          "label": "Lee y escribe\nTCP, Prisma",
+          "html": "Lee y escribe<br>TCP, Prisma"
+        },
+        {
+          "id": "c8",
+          "type": "node",
+          "parent": "1",
+          "label": "Fuentes externas\n(Sistemas externos)\nGitHub Advisory Database, OSV, NVD,\nAPI de EPSS, catálogo KEV, registro de npm",
+          "html": "<b>Fuentes externas</b><br><font style=\"font-size: 13px;\">(Sistemas externos)</font><br><font style=\"font-size: 13px;\">GitHub Advisory Database, OSV, NVD,<br>API de EPSS, catálogo KEV, registro de npm</font>"
+        },
+        {
+          "id": "e9",
+          "type": "edge",
+          "parent": "1",
+          "source": "c1",
+          "target": "c4",
+          "label": "Ejecuta el análisis"
+        },
+        {
+          "id": "e10",
+          "type": "edge",
+          "parent": "1",
+          "source": "c2",
+          "target": "c5",
+          "label": "Usa (HTTPS)"
+        },
+        {
+          "id": "e14",
+          "type": "edge",
+          "parent": "1",
+          "source": "c6",
+          "target": "c8",
+          "label": "Consulta avisos,\nindicadores y versiones\nHTTPS",
+          "html": "Consulta avisos,<br>indicadores y versiones<br>HTTPS"
+        }
+      ]
+    }
+  ]
+}

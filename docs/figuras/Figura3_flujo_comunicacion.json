@@ -1,0 +1,197 @@
+{
+  "version": "33.0.3",
+  "pages": [
+    {
+      "id": "Figura3_flujo_comunicacion",
+      "name": "Figura 3 - Flujo de comunicacion",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "c1",
+          "type": "node",
+          "parent": "1",
+          "label": "Desarrollador"
+        },
+        {
+          "id": "c2",
+          "type": "node",
+          "parent": "1",
+          "label": "Herramienta CLI"
+        },
+        {
+          "id": "c3",
+          "type": "node",
+          "parent": "1",
+          "label": "Servicio central"
+        },
+        {
+          "id": "c4",
+          "type": "node",
+          "parent": "1",
+          "label": "Base de datos"
+        },
+        {
+          "id": "c5",
+          "type": "node",
+          "parent": "1",
+          "label": "Fuentes externas"
+        },
+        {
+          "id": "e6",
+          "type": "edge",
+          "parent": "1",
+          "label": "1. Ejecuta el análisis"
+        },
+        {
+          "id": "e7",
+          "type": "edge",
+          "parent": "1",
+          "label": "2. Lee package.json\ny package-lock.json",
+          "html": "2. Lee package.json<br>y package-lock.json"
+        },
+        {
+          "id": "e8",
+          "type": "edge",
+          "parent": "1",
+          "label": "3. Construye el grafo,\nrutas y profundidad",
+          "html": "3. Construye el grafo,<br>rutas y profundidad"
+        },
+        {
+          "id": "e9",
+          "type": "edge",
+          "parent": "1",
+          "source": "c2",
+          "target": "c3",
+          "label": "4. POST /api/v1/analisis\npaquetes, aristas, advertencias",
+          "html": "4. POST /api/v1/analisis<br>paquetes, aristas, advertencias"
+        },
+        {
+          "id": "e10",
+          "type": "edge",
+          "parent": "1",
+          "label": "5. Registra el análisis"
+        },
+        {
+          "id": "e11",
+          "type": "edge",
+          "parent": "1",
+          "source": "c3",
+          "target": "c2",
+          "label": "6. 202 Accepted (id)"
+        },
+        {
+          "id": "c12",
+          "type": "node",
+          "parent": "1",
+          "label": "par"
+        },
+        {
+          "id": "c13",
+          "type": "node",
+          "parent": "1",
+          "label": "Procesamiento en el servicio central",
+          "html": "<i>Procesamiento en el servicio central</i>"
+        },
+        {
+          "id": "e14",
+          "type": "edge",
+          "parent": "1",
+          "label": "7. Consulta avisos\nGHSA, OSV, NVD",
+          "html": "7. Consulta avisos<br>GHSA, OSV, NVD"
+        },
+        {
+          "id": "e15",
+          "type": "edge",
+          "parent": "1",
+          "label": "8. Avisos, rangos y alias"
+        },
+        {
+          "id": "e16",
+          "type": "edge",
+          "parent": "1",
+          "label": "9. Consulta EPSS, KEV\ny registro npm",
+          "html": "9. Consulta EPSS, KEV<br>y registro npm"
+        },
+        {
+          "id": "e17",
+          "type": "edge",
+          "parent": "1",
+          "label": "10. Indicadores y versiones"
+        },
+        {
+          "id": "e18",
+          "type": "edge",
+          "parent": "1",
+          "label": "11. Correlaciona, prioriza\ny resuelve el modelo",
+          "html": "11. Correlaciona, prioriza<br>y resuelve el modelo"
+        },
+        {
+          "id": "e19",
+          "type": "edge",
+          "parent": "1",
+          "label": "12. Guarda hallazgos\ny propuesta",
+          "html": "12. Guarda hallazgos<br>y propuesta"
+        },
+        {
+          "id": "e20",
+          "type": "edge",
+          "parent": "1"
+        },
+        {
+          "id": "c21",
+          "type": "node",
+          "parent": "1",
+          "label": "Consulta periódica de la CLI",
+          "html": "<i>Consulta periódica de la CLI</i>"
+        },
+        {
+          "id": "c22",
+          "type": "node",
+          "parent": "1",
+          "label": "loop"
+        },
+        {
+          "id": "c23",
+          "type": "node",
+          "parent": "1",
+          "label": "Hasta que el estado sea procesado",
+          "html": "<i>Hasta que el estado sea procesado</i>"
+        },
+        {
+          "id": "e24",
+          "type": "edge",
+          "parent": "1",
+          "source": "c2",
+          "target": "c3",
+          "label": "13. GET /api/v1/analisis/{id}"
+        },
+        {
+          "id": "e25",
+          "type": "edge",
+          "parent": "1",
+          "source": "c3",
+          "target": "c2",
+          "label": "14. Estado del análisis"
+        },
+        {
+          "id": "e26",
+          "type": "edge",
+          "parent": "1",
+          "source": "c3",
+          "target": "c2",
+          "label": "15. Hallazgos priorizados\ny actualizaciones",
+          "html": "15. Hallazgos priorizados<br>y actualizaciones"
+        },
+        {
+          "id": "e27",
+          "type": "edge",
+          "parent": "1",
+          "label": "16. Resumen en la terminal"
+        }
+      ]
+    }
+  ]
+}

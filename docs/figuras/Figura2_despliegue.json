@@ -1,0 +1,181 @@
+{
+  "version": "33.0.1",
+  "pages": [
+    {
+      "id": "Figura2_despliegue",
+      "name": "Figura 2 - Despliegue",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "c1",
+          "type": "node",
+          "parent": "1",
+          "label": "Equipo del desarrollador"
+        },
+        {
+          "id": "c2",
+          "type": "node",
+          "parent": "c1",
+          "label": "Proyecto analizado\npackage.json\npackage-lock.json",
+          "html": "<b>Proyecto analizado</b><br><font style=\"font-size: 15px;\">package.json<br>package-lock.json</font>"
+        },
+        {
+          "id": "c3",
+          "type": "node",
+          "parent": "c1",
+          "label": "Herramienta CLI\nNode.js 26 · Commander.js\n@npmcli/arborist · semver",
+          "html": "<b>Herramienta CLI</b><br><font style=\"font-size: 17px;\">Node.js 26 · Commander.js<br>@npmcli/arborist · semver</font>"
+        },
+        {
+          "id": "e18",
+          "type": "edge",
+          "parent": "c1",
+          "source": "c2",
+          "target": "c3",
+          "label": "lectura local"
+        },
+        {
+          "id": "c4",
+          "type": "node",
+          "parent": "1",
+          "label": "Equipo del usuario"
+        },
+        {
+          "id": "c5",
+          "type": "node",
+          "parent": "c4",
+          "label": "Navegador web",
+          "html": "<b>Navegador web</b>"
+        },
+        {
+          "id": "c6",
+          "type": "node",
+          "parent": "1",
+          "label": "Servidor del sistema (Docker Compose)"
+        },
+        {
+          "id": "c7",
+          "type": "node",
+          "parent": "c6",
+          "label": "Servicio central\nContenedor Node.js 26\nNestJS 12 · Prisma 7 · highs-js",
+          "html": "<b>Servicio central</b><br><font style=\"font-size: 16px;\">Contenedor Node.js 26<br>NestJS 12 · Prisma 7 · highs-js</font>"
+        },
+        {
+          "id": "c8",
+          "type": "node",
+          "parent": "c6",
+          "label": "Aplicacion web\nContenedor Nginx\nReact 19.3 · Vite 8 · Cytoscape.js",
+          "html": "<b>Aplicacion web</b><br><font style=\"font-size: 18px;\">Contenedor Nginx<br>React 19.3 · Vite 8 · Cytoscape.js</font>"
+        },
+        {
+          "id": "c9",
+          "type": "node",
+          "parent": "c6",
+          "label": "Base de datos\nContenedor PostgreSQL 18",
+          "html": "<b>Base de datos</b><br><font style=\"font-size: 16px;\">Contenedor PostgreSQL 18</font>"
+        },
+        {
+          "id": "c10",
+          "type": "node",
+          "parent": "c6",
+          "label": "Volumen persistente"
+        },
+        {
+          "id": "e21",
+          "type": "edge",
+          "parent": "c6",
+          "source": "c8",
+          "target": "c7",
+          "label": "HTTP /api\nred interna",
+          "html": "HTTP /api<br>red interna"
+        },
+        {
+          "id": "e22",
+          "type": "edge",
+          "parent": "c6",
+          "source": "c7",
+          "target": "c9",
+          "label": "TCP\nPrisma · pg",
+          "html": "TCP<br>Prisma · pg"
+        },
+        {
+          "id": "e23",
+          "type": "edge",
+          "parent": "c6",
+          "source": "c9",
+          "target": "c10"
+        },
+        {
+          "id": "c11",
+          "type": "node",
+          "parent": "1",
+          "label": "Servicios externos"
+        },
+        {
+          "id": "c12",
+          "type": "node",
+          "parent": "c11",
+          "label": "GitHub Advisory Database"
+        },
+        {
+          "id": "c13",
+          "type": "node",
+          "parent": "c11",
+          "label": "OSV"
+        },
+        {
+          "id": "c14",
+          "type": "node",
+          "parent": "c11",
+          "label": "NVD"
+        },
+        {
+          "id": "c15",
+          "type": "node",
+          "parent": "c11",
+          "label": "API de EPSS (FIRST)"
+        },
+        {
+          "id": "c16",
+          "type": "node",
+          "parent": "c11",
+          "label": "Catálogo KEV (CISA)"
+        },
+        {
+          "id": "c17",
+          "type": "node",
+          "parent": "c11",
+          "label": "Registro público de npm"
+        },
+        {
+          "id": "e19",
+          "type": "edge",
+          "parent": "1",
+          "source": "c3",
+          "target": "c7",
+          "label": "HTTPS · REST/JSON\ncredencial del proyecto",
+          "html": "HTTPS · REST/JSON<br>credencial del proyecto"
+        },
+        {
+          "id": "e20",
+          "type": "edge",
+          "parent": "1",
+          "source": "c5",
+          "target": "c8",
+          "label": "HTTPS"
+        },
+        {
+          "id": "e24",
+          "type": "edge",
+          "parent": "1",
+          "source": "c7",
+          "target": "c11",
+          "label": "HTTPS"
+        }
+      ]
+    }
+  ]
+}

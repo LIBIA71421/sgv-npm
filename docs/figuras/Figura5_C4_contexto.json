@@ -1,0 +1,138 @@
+{
+  "version": "33.0.3",
+  "pages": [
+    {
+      "id": "Figura5_C4_contexto",
+      "name": "Figura 5 - C4 contexto",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "c1",
+          "type": "node",
+          "parent": "1",
+          "label": "Desarrollador\n(Persona)\nEjecuta análisis de dependencias\nde su proyecto npm",
+          "html": "<b>Desarrollador</b><br><font style=\"font-size: 19px;\">(Persona)</font><br><font style=\"font-size: 19px;\">Ejecuta análisis de dependencias<br>de su proyecto npm</font>"
+        },
+        {
+          "id": "c2",
+          "type": "node",
+          "parent": "1",
+          "label": "Responsable del proyecto\n(Persona)\nConsulta hallazgos y registra\nel estado de remediación",
+          "html": "<b>Responsable del proyecto</b><br><font style=\"font-size: 19px;\">(Persona)</font><br><font style=\"font-size: 19px;\">Consulta hallazgos y registra<br>el estado de remediación</font>"
+        },
+        {
+          "id": "c3",
+          "type": "node",
+          "parent": "1",
+          "label": "Sistema integrado de gestión de vulnerabilidades npm\n(Sistema de software)\nConstruye el grafo de dependencias, correlaciona avisos,\nprioriza hallazgos, selecciona actualizaciones\ny registra el seguimiento de la remediación",
+          "html": "<b>Sistema integrado de gestión de vulnerabilidades npm</b><br><font style=\"font-size: 19px;\">(Sistema de software)</font><br><font style=\"font-size: 19px;\">Construye el grafo de dependencias, correlaciona avisos,<br>prioriza hallazgos, selecciona actualizaciones<br>y registra el seguimiento de la remediación</font>"
+        },
+        {
+          "id": "c4",
+          "type": "node",
+          "parent": "1",
+          "label": "GitHub Advisory Database\n(Sistema externo)\nAvisos de seguridad",
+          "html": "<b>GitHub Advisory Database</b><br><font style=\"font-size: 19px;\">(Sistema externo)</font><br><font style=\"font-size: 19px;\">Avisos de seguridad</font>"
+        },
+        {
+          "id": "e5",
+          "type": "edge",
+          "parent": "1",
+          "source": "c3",
+          "target": "c4"
+        },
+        {
+          "id": "c6",
+          "type": "node",
+          "parent": "1",
+          "label": "OSV\n(Sistema externo)\nAvisos de seguridad",
+          "html": "<b>OSV</b><br><font style=\"font-size: 19px;\">(Sistema externo)</font><br><font style=\"font-size: 19px;\">Avisos de seguridad</font>"
+        },
+        {
+          "id": "e7",
+          "type": "edge",
+          "parent": "1",
+          "source": "c3",
+          "target": "c6"
+        },
+        {
+          "id": "c8",
+          "type": "node",
+          "parent": "1",
+          "label": "NVD\n(Sistema externo)\nAvisos complementarios",
+          "html": "<b>NVD</b><br><font style=\"font-size: 19px;\">(Sistema externo)</font><br><font style=\"font-size: 19px;\">Avisos complementarios</font>"
+        },
+        {
+          "id": "e9",
+          "type": "edge",
+          "parent": "1",
+          "source": "c3",
+          "target": "c8"
+        },
+        {
+          "id": "c10",
+          "type": "node",
+          "parent": "1",
+          "label": "API de EPSS (FIRST)\n(Sistema externo)\nProbabilidad de explotación",
+          "html": "<b>API de EPSS (FIRST)</b><br><font style=\"font-size: 19px;\">(Sistema externo)</font><br><font style=\"font-size: 19px;\">Probabilidad de explotación</font>"
+        },
+        {
+          "id": "e11",
+          "type": "edge",
+          "parent": "1",
+          "source": "c3",
+          "target": "c10"
+        },
+        {
+          "id": "c12",
+          "type": "node",
+          "parent": "1",
+          "label": "Catálogo KEV (CISA)\n(Sistema externo)\nExplotación confirmada",
+          "html": "<b>Catálogo KEV (CISA)</b><br><font style=\"font-size: 19px;\">(Sistema externo)</font><br><font style=\"font-size: 19px;\">Explotación confirmada</font>"
+        },
+        {
+          "id": "e13",
+          "type": "edge",
+          "parent": "1",
+          "source": "c3",
+          "target": "c12"
+        },
+        {
+          "id": "c14",
+          "type": "node",
+          "parent": "1",
+          "label": "Registro público de npm\n(Sistema externo)\nVersiones candidatas",
+          "html": "<b>Registro público de npm</b><br><font style=\"font-size: 19px;\">(Sistema externo)</font><br><font style=\"font-size: 19px;\">Versiones candidatas</font>"
+        },
+        {
+          "id": "e15",
+          "type": "edge",
+          "parent": "1",
+          "source": "c3",
+          "target": "c14"
+        },
+        {
+          "id": "e16",
+          "type": "edge",
+          "parent": "1",
+          "source": "c1",
+          "target": "c3",
+          "label": "Ejecuta análisis\ny recibe el resumen",
+          "html": "Ejecuta análisis<br>y recibe el resumen"
+        },
+        {
+          "id": "e17",
+          "type": "edge",
+          "parent": "1",
+          "source": "c2",
+          "target": "c3",
+          "label": "Consulta resultados\ny registra estados",
+          "html": "Consulta resultados<br>y registra estados"
+        }
+      ]
+    }
+  ]
+}
