@@ -1,0 +1,57 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="Figura6_C4_contenedores" name="Figura 6 - C4 contenedores">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" parent="1" style="fontFamily=Helvetica;rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=15;" value="&lt;b&gt;Desarrollador&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;(Persona)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="220" x="70" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="fontFamily=Helvetica;rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#052E56;fontColor=#FFFFFF;fontSize=15;" value="&lt;b&gt;Responsable del proyecto&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;(Persona)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="220" x="430" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="fontFamily=Helvetica;rounded=1;arcSize=3;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=none;strokeColor=#444444;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=15;container=1;pointerEvents=0;" value="Sistema integrado de gestión de vulnerabilidades npm" vertex="1">
+          <mxGeometry height="560" width="680" x="20" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="c3" style="fontFamily=Helvetica;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=15;" value="&lt;b&gt;Herramienta CLI&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;(Contenedor: Node.js 26, Commander.js, Arborist, semver)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;Lee el lockfile, construye el grafo&lt;br&gt;y presenta el resumen en la terminal&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="300" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="c3" style="fontFamily=Helvetica;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=15;" value="&lt;b&gt;Plataforma web&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;(Contenedor: React 19.3, Vite 8, Cytoscape.js, Nginx)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;Proyectos, hallazgos, grafo,&lt;br&gt;estados de remediación y reportes&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="300" x="360" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c3" style="fontFamily=Helvetica;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=15;" value="&lt;b&gt;Servicio central&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;(Contenedor: NestJS 12, Prisma 7, highs-js)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;API REST; correlación, priorización,&lt;br&gt;optimización e historial&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="300" x="190" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c3" style="fontFamily=Helvetica;shape=cylinder3;boundedLbl=1;size=12;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#2E6295;fontColor=#FFFFFF;fontSize=15;" value="&lt;b&gt;Base de datos&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;(Contenedor: PostgreSQL 18)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;Proyectos, análisis, grafo, avisos,&lt;br&gt;hallazgos y propuestas&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="250" x="215" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="c3" source="c4" style="fontFamily=Helvetica;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;fontColor=#333333;fontSize=15;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="c6" value="Envía el análisis y&lt;br&gt;consulta el resultado&lt;br&gt;HTTPS, REST/JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="c3" source="c5" style="fontFamily=Helvetica;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;fontColor=#333333;fontSize=15;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="c6" value="Consulta y registra&lt;br&gt;datos&lt;br&gt;HTTP /api, REST/JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="c3" source="c6" style="fontFamily=Helvetica;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;fontColor=#333333;fontSize=15;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="c7" value="Lee y escribe&lt;br&gt;TCP, Prisma">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="fontFamily=Helvetica;rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#6B6B6B;fontColor=#FFFFFF;fontSize=15;" value="&lt;b&gt;Fuentes externas&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;(Sistemas externos)&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size: 13px;&quot;&gt;GitHub Advisory Database, OSV, NVD,&lt;br&gt;API de EPSS, catálogo KEV, registro de npm&lt;/font&gt;" vertex="1">
+          <mxGeometry height="90" width="340" x="190" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="c1" style="fontFamily=Helvetica;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;fontColor=#333333;fontSize=15;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="c4" value="Ejecuta el análisis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="c2" style="fontFamily=Helvetica;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;fontColor=#333333;fontSize=15;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;" target="c5" value="Usa (HTTPS)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="c6" style="fontFamily=Helvetica;edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#555555;fontColor=#333333;fontSize=15;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="c8" value="Consulta avisos,&lt;br&gt;indicadores y versiones&lt;br&gt;HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="450" />
+              <mxPoint x="720" y="835" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
