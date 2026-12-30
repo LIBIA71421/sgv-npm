@@ -9,3 +9,7 @@ reportes/
 
 # Fuente original del documento (no se sube el .docx)
 docs/fuente/
+
+#los prompts de chatgpt no se suben al repositorio
+PROMPTS/
+CLAUDE.md

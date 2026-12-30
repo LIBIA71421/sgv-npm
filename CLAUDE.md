@@ -3,12 +3,20 @@
 ## Fuente de verdad
 - El diseño está en docs/especificacion/. Antes de programar una sección, léela completa, con sus tablas.
 - Los nombres del documento son contrato:
-  - el comando sgv y sus opciones (Tablas 15 y 21);
-  - las rutas /api/v1/...;
+  - el comando sgv y sus opciones (Tablas 15, 21 y 31), incluidas --max-rutas (sgv rutas) y --tiempo-espera (sgv analizar), que solo están en el texto de 4.2;
+  - los comandos de administración del servicio central: npm run proyecto:crear (Tabla 15) y npm run analisis:reprocesar (desviación registrada, sección 5 de docs/correcciones-documento.md);
+  - las rutas /api/v1/... (Tablas 15, 21 y 31);
   - los códigos ADV-01 a ADV-09 y los estados del análisis;
-  - las tablas y migraciones (4.1.5 y Tabla 28);
+  - las tablas y migraciones (4.1.5, Figura 4, Tabla 28 y 0003_propuestas de 4.4.3);
   - los pesos y umbrales (Tablas 24 a 26);
-  - los códigos de prueba P2-01 a P2-20 y P3-01 a P3-20 (Tablas 19 y 29).
+  - los pesos del modelo de optimización (Tabla 34) y las reglas de candidatas (Tabla 32);
+  - los códigos de prueba P2-01 a P2-20, P3-01 a P3-20 y P4-01 a P4-18 (Tablas 19, 29 y 37).
+- Valores literales de los enumerados (el documento solo los da en prosa; se usan igual en la API, la base de datos y los esquemas Zod):
+  - estado del análisis: recibido, procesando, completado, completado_parcial, con_error;
+  - clasificación de la correlación: confirmada, no_concluyente;
+  - nivel de prioridad: critica, alta, media, baja;
+  - estado del resolvedor: optima, factible_no_optima, error_verificacion.
+- Las correcciones pendientes del documento y las decisiones tomadas están en docs/correcciones-documento.md (sección 5). Léelas antes de empezar cada prompt.
 - Si algo no puede implementarse tal como está escrito, o es ambiguo, elige la opción más cercana al texto, regístrala en docs/desviaciones.md y menciónala en tu resumen final. No improvises en silencio.
 
 ## Tecnologías (Tabla 13)
@@ -22,7 +30,7 @@
 - No agregues otras dependencias de producción sin consultarme.
 
 ## Pruebas
-- Cada caso de las Tablas 19 y 29 es una prueba cuyo nombre empieza con su código, por ejemplo: it('P2-01 profundidad y ruta en PP-01', ...). A cada código le corresponde una sola prueba o un solo describe.
+- Cada caso de las Tablas 19, 29 y 37 es una prueba cuyo nombre empieza con su código, por ejemplo: it('P2-01 profundidad y ruta en PP-01', ...). A cada código le corresponde una sola prueba o un solo describe.
 - Se aplica la programación con pruebas primero (Tabla 8): escribe la prueba, comprueba que falla y después escribe el código.
 - Las pruebas unitarias no usan red. Las de fuentes externas usan las respuestas registradas en apps/api/test/fixtures/fuentes/.
 - Las pruebas de integración usan PostgreSQL 18 real: en local, docker compose up -d db; en la CI, un contenedor de servicio.
@@ -34,18 +42,21 @@
 - Las fallas se documentan en docs/resultados/incidencias.md y como issue con la etiqueta "error". No se ocultan.
 
 ## GitHub Projects y git
-- Tablero: Project "SGV – Gestión de vulnerabilidades npm" del usuario LIBIA71421, vinculado a este repositorio. Usa siempre la GitHub CLI: gh issue, gh project, gh pr.
+- Tablero: Project n.º 4 "SGV - Gestion de vulnerabilidades npm" del usuario LIBIA71421, vinculado a este repositorio. Usa siempre la GitHub CLI: gh issue, gh project, gh pr; búscalo por su número.
 - Rama por issue: <n>-descripcion-corta.
 - Commit: "HU-0x tipo(alcance): descripción en español (#n)". Para tareas sin historia: "OEx tipo(alcance): descripción (#n)".
-- PR a main con el código de la historia en el título y "Closes #n" en la descripción.
+- PR a main con el código de la historia en el título.
+  - Issue de tarea o de error: "Closes #n" en la descripción.
+  - Historia: "Refs #n" en la descripción, nunca "Closes". La historia no se cierra al integrar, porque la definición de terminado (3.1) exige la revisión del tutor.
 - Al empezar un issue, pon su Status en "En desarrollo". Al abrir el PR, ponlo en "En pruebas".
 - Cierre de cada issue:
   1. Ejecuta npm run verificar.
   2. Haz commit y push, y abre el PR.
   3. Espera la CI con gh pr checks --watch e integra con gh pr merge --squash --delete-branch.
   4. Comenta en el issue los casos aprobados, el commit y el enlace a la ejecución de Actions.
-  El issue se cierra solo y el flujo del Project lo pasa a Terminado. Compruébalo.
-- Un defecto encontrado durante las pruebas se registra como issue nuevo, con las etiquetas "error" y "OEx", que menciona la historia afectada (#n) y agrega como sub-issue de esa historia.
+  - Tarea o error: el issue se cierra solo y el flujo del Project lo pasa a Terminado. Compruébalo.
+  - Historia: queda en "En pruebas" con el comentario "Pendiente de revisión del tutor". Nunca la cierres tú. Cuando yo te confirme la revisión del tutor, con su fecha, comenta "Revisada por el tutor el <fecha>" y ciérrala con gh issue close; el flujo la pasa a Terminado.
+- Un defecto encontrado durante las pruebas se registra como issue nuevo, con las etiquetas "error" y "OEx", que menciona la historia afectada (#n) y se agrega como sub-issue de esa historia con gh api repos/LIBIA71421/sgv-npm/issues/<historia>/sub_issues -F sub_issue_id=<id del issue, no su número>.
 - Los secretos (GITHUB_TOKEN, NVD_API_KEY y la credencial de la CLI) van solo en .env o en los secretos de GitHub, nunca en el repositorio ni en una salida.
 
 ## Estilo

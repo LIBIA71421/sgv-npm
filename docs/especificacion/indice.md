@@ -1,6 +1,6 @@
 # Índice de la especificación
 
-Fuente: `docs/fuente/corregido-avance-50.docx`, convertido con pandoc a `avance-50.md` (documento completo, incluye bibliografía y anexos).
+Fuente: `docs/fuente/CORREGIDO avance 50.docx` (versión del 29/12/2026), convertido con pandoc 3.15 (`-t gfm --wrap=none`) a `avance-50.md` (documento completo, incluye bibliografía y anexos). Las notas al pie del capítulo 1 se copian al final de `01-marco-contextual.md`. Las secciones 4.5 y 4.6 solo tienen títulos y no tienen archivo propio.
 
 ## Archivos
 

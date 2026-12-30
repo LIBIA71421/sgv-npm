@@ -77,7 +77,7 @@ Durante el desarrollo y la evaluación del objetivo específico 6, el servidor d
 
 **Figura 2:** Arquitectura de despliegue del sistema integrado
 
-<img src="media/image13.png" style="width:6.30676in;height:8.78481in" />
+<img src="media/image14.png" style="width:6.30676in;height:8.78481in" />
 
 Fuente: Elaboración propia
 
@@ -216,7 +216,7 @@ La Figura 3 muestra el flujo de comunicación de un análisis, desde su ejecuci�
 
 **Figura 3:** Flujo de comunicación de un análisis
 
-<img src="media/image10.png" style="width:6.77612in;height:8.53616in" />
+<img src="media/image11.png" style="width:6.77612in;height:8.53616in" />
 
 Fuente: Elaboración propia
 
@@ -260,7 +260,7 @@ La Figura 4 presenta el diagrama entidad-relación con las llaves primarias, las
 
 **Figura 4:** Diagrama entidad-relación de la base de datos
 
-<img src="media/image8.png" style="width:6.60425in;height:8.50955in" />
+<img src="media/image12.png" style="width:6.60425in;height:8.50955in" />
 
 Fuente: Elaboración propia
 
@@ -300,18 +300,18 @@ La arquitectura se documenta con los tres primeros niveles del modelo C4 \[62\].
 
 **Figura 5:** Diagrama C4 de nivel 1 (contexto del sistema)
 
-<img src="media/image15.png" style="width:6.23114in;height:8.83689in" />
+<img src="media/image16.png" style="width:6.23114in;height:8.83689in" />
 
 Fuente: Elaboración propia
 
 **Figura 6:** Diagrama C4 de nivel 2 (contenedores del sistema)
 
-<img src="media/image3.png" style="width:6.89809in;height:7.62136in" />
+<img src="media/image8.png" style="width:6.89809in;height:7.62136in" />
 
 Fuente: Elaboración propia
 
 **Figura 7:** Diagrama C4 de nivel 3 (componentes del servicio central)
 
-<img src="media/image16.png" style="width:6.89021in;height:7.93064in" />
+<img src="media/image3.png" style="width:6.89021in;height:7.93064in" />
 
 Fuente: Elaboración propia

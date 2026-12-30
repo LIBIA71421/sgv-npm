@@ -260,9 +260,9 @@ A partir de las prácticas del SSDF \[1\], la gestión de vulnerabilidades en la
 
 **Figura 1:** Proceso de gestión de vulnerabilidades en dependencias npm
 
-<img src="media/image14.png" style="width:5.69204in;height:7.0716in" />
+<img src="media/image9.png" style="width:5.69204in;height:7.0716in" />
 
-Fuente: Elaboración propia en base a \[1\]
+Fuente: Elaboración propia en base a \[1\].
 
 En la primera etapa se inventarían las dependencias a partir de package.json, que declara los paquetes directos, y package-lock.json, que registra las versiones resueltas y las dependencias transitivas \[5, 6\]. En la segunda se consultan los avisos de seguridad publicados en fuentes públicas. En la tercera se compara la versión instalada de cada paquete con el rango de versiones afectadas; cuando la versión no se encuentra en ese rango, el aviso no corresponde al proyecto. En la cuarta se evalúan y ordenan los hallazgos mediante CVSS, EPSS y el catálogo KEV. En la quinta se determina la versión a la que se actualizará el paquete. En la sexta se registra la acción realizada y se vuelve a analizar el proyecto; si el componente continúa afectado, se determina una nueva alternativa de actualización \[1\].
 
@@ -280,7 +280,7 @@ En la práctica, las etapas del proceso se realizan mediante herramientas que cu
 | 5\. Remediación | npm audit fix aplica actualizaciones dentro de los rangos declarados; los cambios fuera de rango requieren --force. | Propone la versión mínima que corrige la vulnerabilidad. |
 | 6\. Seguimiento | Genera un reporte por ejecución; la documentación no describe un registro del estado de remediación. | Registra el estado y la asignación de cada alerta dentro de GitHub. |
 
-Fuente: Elaboración propia en base a \[29, 33\] 2026
+Fuente: Elaboración propia en base a \[29, 33\] 2026.
 
 La identificación de una vulnerabilidad no depende exclusivamente del nombre del paquete. También requiere comprobar si la versión instalada se encuentra dentro del rango afectado. Esta condición es relevante porque una misma biblioteca puede tener versiones vulnerables y otras que ya incorporan las correcciones correspondientes \[12, 14- 17\].
 
@@ -296,7 +296,7 @@ En cuanto a la proporción de dependencias directas, transitivas y vulnerables e
 
 Las vulnerabilidades de *software* representan debilidades que pueden comprometer la confidencialidad, integridad o disponibilidad de un sistema. Para identificar y documentar estos problemas se utilizan registros como CVE (Common Vulnerabilities and Exposures) y avisos de seguridad publicados por diferentes organizaciones. Estos registros pueden contener información sobre el paquete afectado, la descripción de la vulnerabilidad, los rangos de versiones vulnerables y las versiones corregidas \[12, 13\].
 
-Un ejemplo es el CVE-2021-44906, relacionado con una vulnerabilidad de contaminación de prototipos (Prototype Pollution) en el paquete minimist. La National Vulnerability Database (NVD) identifica como afectadas las versiones iguales o inferiores a 1.2.5 y registra una puntuación CVSS 3.1 de 9.8, clasificada como crítica. La versión corregida es la 1.2.6 \[14, 18, 19\].
+Un ejemplo es el CVE-2021-44906, relacionado con una vulnerabilidad de contaminación de prototipos (Prototype Pollution)[^1] en el paquete minimist. La National Vulnerability Database (NVD) identifica como afectadas las versiones iguales o inferiores a 1.2.5 y registra una puntuación CVSS 3.1 de 9.8, clasificada como crítica. La versión corregida es la 1.2.6 \[14, 18, 19\].
 
 Otro caso corresponde al CVE-2021-23337, asociado con una vulnerabilidad de inyección de comandos en la función template del paquete lodash. El aviso identifica como afectadas las versiones anteriores a 4.17.21, versión en la que se corrigió el problema. NVD registra una puntuación CVSS 3.1 de 7.2, clasificada como alta \[15, 18, 20\].
 
@@ -311,7 +311,7 @@ Asimismo, el CVE-2024-39338 corresponde a una vulnerabilidad de tipo Server-Side
 | lodash | CVE-2021-23337 | Anteriores a 4.17.21 | 4.17.21 | NVD, OSV |
 | axios | CVE-2024-39338 / GHSA-8hc4-vh64-cxmj | Desde 1.3.2 hasta 1.7.3 | 1.7.4 | NVD, GitHub Advisory Database |
 
-Fuente: Elaboración propia en base a \[14 - 16, 19 - 21\] 2026
+Fuente: Elaboración propia en base a \[14 - 16, 19 - 21\] 2026.
 
 Las fuentes no siempre describen el rango afectado de la misma forma. En el caso de minimist, NVD registra como afectadas las versiones iguales o inferiores a 1.2.5, rango que incluye la versión 0.2.4, mientras que el aviso de GitHub Advisory Database registra la 0.2.4 como versión corregida \[19, 36\].
 
@@ -330,7 +330,7 @@ La evaluación de una vulnerabilidad puede realizarse con indicadores que repres
 | EPSS | FIRST | Probabilidad de que una vulnerabilidad identificada con CVE sea explotada en los siguientes 30 días | Probabilidad entre 0 y 1 |
 | KEV | CISA | Vulnerabilidades cuya explotación en entornos reales ha sido confirmada | Presencia o ausencia en el catálogo |
 
-Fuente: Elaboración propia en base a \[18, 22 - 24\] 2026
+Fuente: Elaboración propia en base a \[18, 22 - 24\] 2026.
 
 Según la escala de CVSS 3.1, la vulnerabilidad de minimist, con una puntuación de 9.8, se clasifica como crítica, y la de lodash, con 7.2, como alta \[18 - 20\]. La puntuación de CVSS no varía según la actividad de explotación observada. Por su parte, EPSS estima esa probabilidad a partir de información que se actualiza periódicamente, por lo que dos vulnerabilidades con el mismo nivel de severidad pueden presentar probabilidades de explotación diferentes \[22, 23\].
 
@@ -350,7 +350,7 @@ Además, el tipo de cambio que exige la corrección varía. En el estudio de Zer
 
 La trazabilidad de dependencias permite conocer las relaciones existentes entre los paquetes de un proyecto y reconstruir las rutas mediante las cuales se incorpora un componente. Esta información adquiere importancia cuando una vulnerabilidad se encuentra en un paquete transitivo, debido a que su presencia puede no resultar evidente al revisar únicamente las dependencias declaradas directamente \[9, 26, 27\].
 
-El incidente de event-stream permite observar esta situación de manera concreta. La cadena de incorporación del componente comprometido involucró a Copay, que recibía event-stream dentro de su árbol de dependencias; este último incorporaba a flatmap-stream, donde se encontraba el código malicioso. En las versiones 5.0.2 a 5.1.0 de Copay, el código verificaba el saldo de la cuenta y, cuando superaba 100 Bitcoin o 1000 Bitcoin Cash, obtenía los datos de la cuenta y las claves privadas de los usuarios y los enviaba a un servidor ubicado en Malasia. La versión maliciosa de flatmap-stream se publicó el 5 de octubre de 2018, el primer reporte de un comportamiento anómalo se registró el 29 de octubre y el paquete fue retirado de npm el 26 de noviembre de 2018 \[8\].
+El incidente de event-stream permite observar esta situación de manera concreta. La cadena de incorporación del componente comprometido involucró a Copay, que recibía event-stream dentro de su árbol de dependencias; este último incorporaba a flatmap-stream, donde se encontraba el código malicioso. En las versiones 5.0.2 a 5.1.0 de Copay[^2], el código verificaba el saldo de la cuenta y, cuando superaba 100 Bitcoin o 1000 Bitcoin Cash, obtenía los datos de la cuenta y las claves privadas de los usuarios y los enviaba a un servidor ubicado en Malasia. La versión maliciosa de flatmap-stream se publicó el 5 de octubre de 2018, el primer reporte de un comportamiento anómalo se registró el 29 de octubre y el paquete fue retirado de npm el 26 de noviembre de 2018 \[8\].
 
 Un caso más reciente se divulgó en septiembre de 2025 con el incidente de cadena de suministro denominado Shai-Hulud. Según el CERT Coordination Center, al momento de publicar su nota VU#534320 se habían confirmado más de 500 paquetes npm publicados con código malicioso. La campaña involucró el robo de credenciales y la publicación automatizada de paquetes maliciosos, permitiendo que los entornos comprometidos se convirtieran en nuevos puntos de propagación. La CISA también emitió una alerta sobre el incidente y sus consecuencias para el ecosistema npm \[9, 10\].
 
@@ -425,17 +425,17 @@ Según la Tabla 5, ninguna de las herramientas evaluadas cumple los siete requis
 
 - La selección de actualizaciones con un criterio fijo provoca que vulnerabilidades transitivas queden sin corregir o que se apliquen cambios incompatibles de versión mayor sin evaluar su costo.
 
-- La entrega de los hallazgos de cada análisis en un reporte independiente **provoca** que las vulnerabilidades solo puedan distinguirse comparando manualmente los reportes de ejecuciones sucesivas.
+- La entrega de los hallazgos de cada análisis en un reporte independiente provoca que las vulnerabilidades solo puedan distinguirse comparando manualmente los reportes de ejecuciones sucesivas.
 
 ### ***Formulación del problema***
 
-La priorización de vulnerabilidades basada únicamente en la severidad técnica y la selección de actualizaciones con un criterio fijo, en el proceso de gestión de vulnerabilidades npm en proyectos JavaScript y Node.js, provocan que vulnerabilidades con mayor riesgo de explotación permanezcan sin corregir en las dependencias de los proyectos.
+Las limitaciones técnicas de las herramientas disponibles, basadas en criterios fijos y determinísticos, aplicadas en el proceso de gestión de vulnerabilidades npm en proyectos JavaScript y Node.js comprometen la confidencialidad, integridad y disponibilidad de la información.
 
 ## **Objetivos**
 
 ### ***Objetivo general***
 
-Desarrollar un sistema integrado con priorización contextual y optimización de actualizaciones en el proceso de gestión de vulnerabilidades npm en proyectos JavaScript y Node.js.
+Desarrollar un sistema integrado [^3]con priorización contextual y optimización de actualizaciones en el proceso de gestión de vulnerabilidades npm en proyectos JavaScript y Node.js.
 
 ### ***Objetivos específicos***
 
@@ -467,7 +467,7 @@ Desarrollar un sistema integrado con priorización contextual y optimización de
 
 - El valor de EPSS se obtendrá consultando la API pública de FIRST por identificador CVE y se utilizará como una estimación de la probabilidad de explotación durante los siguientes 30 días, no como una puntuación integral de riesgo. La presencia en CISA KEV se verificará contra el catálogo publicado por CISA y se considerará evidencia de explotación conocida. Las vulnerabilidades sin identificador CVE no contarán con valor EPSS ni con verificación en KEV, y se marcarán como sin dato. Ambos indicadores se interpretarán junto con la severidad y el contexto de la dependencia, sin asumir que representan por sí solos el riesgo particular del proyecto. La priorización resultante será un criterio propio del sistema y no se presentará como una puntuación oficial de CVSS.
 
-- Se obtendrán del registro público de npm las versiones publicadas de cada paquete afectado y de los paquetes directos que lo incorporan, junto con los rangos de dependencias que declara cada versión. Con esta información se construirá un conjunto acotado de versiones candidatas por paquete, sobre el cual un modelo de programación lineal entera determinará el conjunto de actualizaciones de menor costo según el riesgo residual, los cambios de versión mayor y la cantidad de paquetes modificados.
+- Se obtendrán del registro público de npm las versiones publicadas de cada paquete afectado y de los paquetes directos que lo incorporan, junto con los rangos de dependencias que declara cada versión. Con esta información se construirá un conjunto acotado de versiones candidatas por paquete, sobre el cual un modelo de programación lineal entera[^4] determinará el conjunto de actualizaciones de menor costo según el riesgo residual[^5], los cambios de versión mayor y la cantidad de paquetes modificados.
 
 - El seguimiento de la remediación se realizará desde la aplicación web del sistema, que obtiene del servicio central los análisis enviados desde la CLI. La aplicación web permitirá registrar y administrar proyectos, consultar los resultados de los análisis recibidos, visualizar el grafo de dependencias y acceder al historial de ejecuciones. Se registrará el estado de remediación de cada hallazgo como pendiente, en atención, corregido o riesgo aceptado. Al recibir un nuevo análisis de un mismo proyecto, se comparará con el anterior para identificar las vulnerabilidades corregidas, las que persisten y las nuevas.
 
@@ -493,17 +493,17 @@ Desarrollar un sistema integrado con priorización contextual y optimización de
 
 - Se evaluará la identificación de paquetes, la construcción del grafo, la correlación de versiones, la priorización contextual, la selección de actualizaciones, el funcionamiento de la CLI, la comunicación con el servicio central y el funcionamiento de la aplicación web.
 
-- Los resultados de identificación del sistema, de npm audit y de OWASP Dependency-Check se evaluarán frente a la lista de referencia de cada proyecto con precisión, exhaustividad y F1. Se eligen estas dos herramientas porque se ejecutan de forma local, sin requerir una cuenta ni un token de API, y sin que el repositorio esté alojado en GitHub. Las actualizaciones seleccionadas por el modelo se compararán con las propuestas por npm audit fix según la cantidad de vulnerabilidades corregidas, los cambios de versión mayor y los paquetes modificados.
+- Los resultados de identificación del sistema, de npm audit y de OWASP Dependency-Check se evaluarán frente a la lista de referencia de cada proyecto con precisión, exhaustividad y F1[^6]. Se eligen estas dos herramientas porque se ejecutan de forma local, sin requerir una cuenta ni un token de API, y sin que el repositorio esté alojado en GitHub. Las actualizaciones seleccionadas por el modelo se compararán con las propuestas por npm audit fix según la cantidad de vulnerabilidades corregidas, los cambios de versión mayor y los paquetes modificados.
 
 ## **Límites** 
 
 - El análisis se limitará a proyectos desarrollados con JavaScript y Node.js que utilicen el administrador de paquetes npm. No se contemplará el procesamiento de proyectos pertenecientes a otros ecosistemas o administradores de paquetes, como Python, Maven, Yarn, pnpm o Bun.
 
-- Se procesarán archivos package-lock.json con *lockfileVersion* 2 y 3, generados por npm 7 o versiones posteriores. No se contemplará *lockfileVersion* 1 ni archivos de bloqueo de otros administradores de paquetes.
+- Se procesarán archivos package-lock.json con *lockfileVersion*[^7] 2 y 3, generados por npm 7 o versiones posteriores. No se contemplará *lockfileVersion* 1 ni archivos de bloqueo de otros administradores de paquetes.
 
 - La identificación completa del árbol de dependencias dependerá de la disponibilidad y consistencia del archivo package-lock.json. Cuando este archivo esté ausente, dañado o no corresponda al manifiesto del proyecto, se notificará la limitación y no se garantizará un inventario completo de dependencias transitivas.
 
-- La identificación de vulnerabilidades se limitará a la información publicada en GitHub Advisory Database, OSV y NVD. Los avisos no revisados de GitHub Advisory Database que no tengan asignados el ecosistema npm y el paquete afectado no se correlacionarán de forma automática. No se identificarán vulnerabilidades de día cero ni fallos que todavía no hayan sido divulgados o incorporados en las fuentes consultadas.
+- La identificación de vulnerabilidades se limitará a la información publicada en GitHub Advisory Database, OSV y NVD. Los avisos no revisados de GitHub Advisory Database que no tengan asignados el ecosistema npm y el paquete afectado no se correlacionarán de forma automática. No se identificarán vulnerabilidades de día cero[^8] ni fallos que todavía no hayan sido divulgados o incorporados en las fuentes consultadas.
 
 - El sistema no detectará paquetes maliciosos ni consultará los avisos de tipo malware de GitHub Advisory Database u OSV. Los incidentes de este tipo descritos en los antecedentes se utilizan para ilustrar la propagación a través de dependencias transitivas.
 
@@ -1171,7 +1171,7 @@ Durante el desarrollo y la evaluación del objetivo específico 6, el servidor d
 
 **Figura 2:** Arquitectura de despliegue del sistema integrado
 
-<img src="media/image13.png" style="width:6.30676in;height:8.78481in" />
+<img src="media/image14.png" style="width:6.30676in;height:8.78481in" />
 
 Fuente: Elaboración propia
 
@@ -1310,7 +1310,7 @@ La Figura 3 muestra el flujo de comunicación de un análisis, desde su ejecuci�
 
 **Figura 3:** Flujo de comunicación de un análisis
 
-<img src="media/image10.png" style="width:6.77612in;height:8.53616in" />
+<img src="media/image11.png" style="width:6.77612in;height:8.53616in" />
 
 Fuente: Elaboración propia
 
@@ -1354,7 +1354,7 @@ La Figura 4 presenta el diagrama entidad-relación con las llaves primarias, las
 
 **Figura 4:** Diagrama entidad-relación de la base de datos
 
-<img src="media/image8.png" style="width:6.60425in;height:8.50955in" />
+<img src="media/image12.png" style="width:6.60425in;height:8.50955in" />
 
 Fuente: Elaboración propia
 
@@ -1394,19 +1394,19 @@ La arquitectura se documenta con los tres primeros niveles del modelo C4 \[62\].
 
 **Figura 5:** Diagrama C4 de nivel 1 (contexto del sistema)
 
-<img src="media/image15.png" style="width:6.23114in;height:8.83689in" />
+<img src="media/image16.png" style="width:6.23114in;height:8.83689in" />
 
 Fuente: Elaboración propia
 
 **Figura 6:** Diagrama C4 de nivel 2 (contenedores del sistema)
 
-<img src="media/image3.png" style="width:6.89809in;height:7.62136in" />
+<img src="media/image8.png" style="width:6.89809in;height:7.62136in" />
 
 Fuente: Elaboración propia
 
 **Figura 7:** Diagrama C4 de nivel 3 (componentes del servicio central)
 
-<img src="media/image16.png" style="width:6.89021in;height:7.93064in" />
+<img src="media/image3.png" style="width:6.89021in;height:7.93064in" />
 
 Fuente: Elaboración propia
 
@@ -2427,6 +2427,16 @@ Las pruebas unitarias y de integración se ejecutan en GitHub Actions con cada e
 
 93. npm. (s. f.). npm update. npm Documentation. <https://docs.npmjs.com/cli/commands/npm-update/>
 
+94. ISO/IEC/IEEE. (2015). *ISO/IEC/IEEE 15288:2015. Systems and software engineering — System life cycle processes*. International Organization for Standardization.
+
+95. SEBoK Editorial Board. (s. f.). System Integration. En *Guide to the Systems Engineering Body of Knowledge (SEBoK)*. [<u>https://sebokwiki.org/wiki/System_Integration</u>](https://sebokwiki.org/wiki/System_Integration)
+
+96. MITRE. (s. f.). CWE-1321: Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution'). Common Weakness Enumeration. [<u>https://cwe.mitre.org/data/definitions/1321.html</u>](https://cwe.mitre.org/data/definitions/1321.html)
+
+97. MDN Web Docs. (s. f.). JavaScript prototype pollution. [<u>https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Prototype_pollution</u>](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Prototype_pollution)
+
+98. Committee on National Security Systems. (2022). *CNSSI 4009: Committee on National Security Systems (CNSS) Glossary*.
+
 # **ANEXOS**
 
 ## **Anexo 1. Ruta de incorporación de una dependencia transitiva vulnerable**
@@ -2439,9 +2449,9 @@ Fecha de ejecución: 1 de diciembre de 2026
 
 **Figura A1: Árbol de incorporación de minimist en el proyecto de prueba**
 
-<img src="media/image6.png" style="width:6.26772in;height:2.16667in" />
+<img src="media/image15.png" style="width:6.26772in;height:2.16667in" />
 
-<img src="media/image11.png" style="width:6.26772in;height:2.48611in" />
+<img src="media/image6.png" style="width:6.26772in;height:2.48611in" />
 
 Fuente: Elaboración propia
 
@@ -2458,15 +2468,15 @@ Fecha de consulta: 1 de diciembre de 2026
 
 **A2-a:** Revisados
 
-<img src="media/image9.png" style="width:6.26772in;height:4.30556in" />
+<img src="media/image7.png" style="width:6.26772in;height:4.30556in" />
 
 **A2-b:** No revisados
 
-<img src="media/image7.png" style="width:6.26772in;height:3.375in" />
+<img src="media/image13.png" style="width:6.26772in;height:3.375in" />
 
 **A2-c:** Malware
 
-<img src="media/image4.png" style="width:6.26772in;height:3.375in" />
+<img src="media/image10.png" style="width:6.26772in;height:3.375in" />
 
 Fuente: Elaboración propia en base a \[38\]
 
@@ -2483,10 +2493,26 @@ Versiones utilizadas: Node.js 22.14.0 y npm 10.9.2
 
 **Figura A3: Reporte de npm audit del proyecto de prueba**
 
-<img src="media/image5.png" style="width:5.30729in;height:5.50852in" />
+<img src="media/image4.png" style="width:5.30729in;height:5.50852in" />
 
 <img src="media/image2.png" style="width:5.47129in;height:5.6681in" />
 
-<img src="media/image12.png" style="width:6.26772in;height:2.83333in" />
+<img src="media/image5.png" style="width:6.26772in;height:2.83333in" />
 
 Fuente: Elaboración propia
+
+[^1]: Debilidad propia de JavaScript en la que un atacante agrega o modifica propiedades del prototipo de un objeto. Todos los objetos que derivan de él heredan esas propiedades, por lo que el cambio alcanza partes de la aplicación a las que el atacante no tiene acceso directo. MITRE la cataloga como CWE-1321 \[96, 97\].
+
+[^2]: Billetera de criptomonedas cuyo árbol de dependencias incorporaba event-stream \[8\].
+
+[^3]: Un sistema es una combinación de elementos que interactúan, organizados para lograr uno o más propósitos declarados \[94\]. Un sistema integrado es aquel cuyos elementos, desarrollados por separado, se combinan y verifican para que funcionen correctamente como un todo \[95\]. En este proyecto, esos elementos son la herramienta de línea de comandos, el servicio central y la aplicación web, que comparten un mismo modelo de datos.
+
+[^4]: Modelo matemático que minimiza o maximiza una función lineal con variables que solo toman valores enteros; véase la sección 2.8.1 \[76\].
+
+[^5]: Porción del riesgo que permanece después de aplicar los controles o contramedidas \[2\].
+
+[^6]: Métricas que comparan los resultados de un sistema con una lista de referencia; véase la sección 2.9.4 \[81\].
+
+[^7]: Campo de package-lock.json que indica la versión de su formato; véase la sección 2.6.2 \[6\].
+
+[^8]: Vulnerabilidad que no es conocida previamente. Un ataque de día cero es el que la aprovecha \[98\].
